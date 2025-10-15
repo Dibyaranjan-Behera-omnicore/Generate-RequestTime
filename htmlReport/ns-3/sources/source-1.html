@@ -1,0 +1,186 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > AccountHolderServiceImpl</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.omni.GenerateRequestTime.service</a>
+</div>
+
+<h1>Coverage Summary for Class: AccountHolderServiceImpl (com.omni.GenerateRequestTime.service)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">AccountHolderServiceImpl</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (7/7)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (4/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (27/27)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.omni.GenerateRequestTime.service;
+&nbsp;
+&nbsp;import com.omni.GenerateRequestTime.entity.AccountHolder;
+&nbsp;import org.springframework.stereotype.Service;
+&nbsp;
+&nbsp;import java.time.ZonedDateTime;
+&nbsp;import java.time.format.DateTimeFormatter;
+&nbsp;import java.util.List;
+&nbsp;@Service
+&nbsp;public class AccountHolderServiceImpl implements AccountHolderService{
+&nbsp;
+&nbsp;    private final MiddleWareService middleWareService;
+&nbsp;
+<b class="fc">&nbsp;    public AccountHolderServiceImpl(MiddleWareService middleWareService){</b>
+<b class="fc">&nbsp;        this.middleWareService = middleWareService;</b>
+&nbsp;    }
+&nbsp;
+<b class="fc">&nbsp;    public static final DateTimeFormatter formatter = DateTimeFormatter.ofPattern(&quot;yyyyMMddHHmmssSSS&quot;);</b>
+&nbsp;
+&nbsp;
+&nbsp;        @Override
+&nbsp;    public AccountHolder saveAccountHolder(AccountHolder accountHolder) {
+<b class="fc">&nbsp;        List&lt;AccountHolder&gt; accountHolders = middleWareService.readAccountHolders();</b>
+<b class="fc">&nbsp;        if(accountHolder.getId() == null){</b>
+<b class="fc">&nbsp;            Long newId = accountHolders.stream().mapToLong(AccountHolder::getId).max().orElse(0)+1;</b>
+<b class="fc">&nbsp;            accountHolder.setId(newId);</b>
+&nbsp;        }
+<b class="fc">&nbsp;        if(accountHolder.getRequestTime() == null){</b>
+<b class="fc">&nbsp;            String generateRequestTime = ZonedDateTime.now().format(formatter);</b>
+<b class="fc">&nbsp;            accountHolder.setRequestTime(generateRequestTime);</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        accountHolders.removeIf(a -&gt; a.getId().equals(accountHolder.getId()));</b>
+<b class="fc">&nbsp;        accountHolders.add(accountHolder);</b>
+<b class="fc">&nbsp;        middleWareService.writeAccountHolder(accountHolders);</b>
+<b class="fc">&nbsp;        return accountHolder;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public List&lt;AccountHolder&gt; getAllAccountHolders() {
+<b class="fc">&nbsp;        return middleWareService.readAccountHolders();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public AccountHolder getAccountHolderById(Long id) {
+<b class="fc">&nbsp;        return middleWareService.readAccountHolders().stream()</b>
+<b class="fc">&nbsp;                .filter(a -&gt; a.getId().equals(id))</b>
+<b class="fc">&nbsp;                .findFirst().</b>
+<b class="fc">&nbsp;                orElseThrow(() -&gt; new RuntimeException(&quot;AccountHolder not found&quot;));</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public AccountHolder updateAccountHolderById(Long id, AccountHolder accountHolder) {
+<b class="fc">&nbsp;        AccountHolder existingAccountHolder = getAccountHolderById(id);</b>
+<b class="fc">&nbsp;        existingAccountHolder.setName(accountHolder.getName());</b>
+<b class="fc">&nbsp;        existingAccountHolder.setAccountType(accountHolder.getAccountType());</b>
+<b class="fc">&nbsp;        existingAccountHolder.setPhone(accountHolder.getPhone());</b>
+<b class="fc">&nbsp;        return saveAccountHolder(existingAccountHolder);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void deleteAccountHolderById(Long id) {
+<b class="fc">&nbsp;        List&lt;AccountHolder&gt; accountHolders = middleWareService.readAccountHolders();</b>
+<b class="fc">&nbsp;        accountHolders.removeIf(a -&gt; a.getId().equals(id));</b>
+<b class="fc">&nbsp;        middleWareService.writeAccountHolder(accountHolders);</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-09-20 15:51</div>
+</div>
+</body>
+</html>
